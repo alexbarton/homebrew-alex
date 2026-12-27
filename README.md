@@ -2,7 +2,7 @@ Alex' Library for Homebrew Formulae
 ===================================
 
 This Git repository is a so called "[brew tap]" and contains additional
-formulae and commands for [Homebrew], a package manager for macOS and Linux.
+formulae for [Homebrew], a package manager for macOS and Linux.
 
 Enabling this repository in homebrew
 ------------------------------------

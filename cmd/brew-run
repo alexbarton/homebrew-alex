@@ -1,5 +1,0 @@
-#!/bin/sh
-# brew-run -- Update, upgrade, and clean up Hoembrew installation.
-
-echo "Note: \"brew run\" is DEPRECATED! Falling back to \"brew upgrade\"." >&2
-exec brew upgrade
