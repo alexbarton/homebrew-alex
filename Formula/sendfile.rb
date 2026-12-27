@@ -16,6 +16,10 @@ class Sendfile < Formula
       s.gsub! "/var/spool/sendfile", (var/"spool/sendfile").to_s
     end
 
+    # The sources use old-style function declarations like "void f();",
+    # which mean "no arguments" in C23, the default of current compilers.
+    inreplace "makeconfig", "CFLAGS=-O2", "CFLAGS=\"-O2 -std=gnu17\""
+
     system "make", "config"
     system "make", "all"
 
