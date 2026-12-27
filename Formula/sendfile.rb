@@ -1,9 +1,8 @@
-require 'formula'
-
 class Sendfile < Formula
-  homepage 'https://fex.belwue.de/saft/sendfile.html'
-  url 'https://fex.belwue.de/download/sendfile-2.1b.tar.gz'
-  sha256 'd0b4305c38e635d67bb2e316ccaf1d3afde63e67b748a104582d0ce9cf7f2a8c'
+  desc "Simple Asynchronous File Transfer (SAFT) client and daemon"
+  homepage "https://fex.belwue.de/saft/sendfile.html"
+  url "https://fex.belwue.de/download/sendfile-2.1b.tar.gz"
+  sha256 "d0b4305c38e635d67bb2e316ccaf1d3afde63e67b748a104582d0ce9cf7f2a8c"
 
   # source code:
   #  - remove nested "MAXS() inside snprintf()" macros.
@@ -12,37 +11,40 @@ class Sendfile < Formula
   patch :DATA
 
   def install
-    inreplace ["makeconfig", "etc/sfdconf", "doc/receive.1", "doc/sendfile.1", "doc/sendmsg.1", "doc/sendfiled.8" ] do |s|
-      s.gsub! "/usr/local", "#{HOMEBREW_PREFIX}"
-      s.gsub! "/var/spool/sendfile", (var + 'spool/sendfile')
+    inreplace %w[makeconfig etc/sfdconf doc/receive.1 doc/sendfile.1 doc/sendmsg.1 doc/sendfiled.8] do |s|
+      s.gsub! "/usr/local", HOMEBREW_PREFIX.to_s
+      s.gsub! "/var/spool/sendfile", (var/"spool/sendfile").to_s
     end
 
-    system "make config"
-    system "make all"
+    system "make", "config"
+    system "make", "all"
 
-    sbin.install 'src/sendfiled'
-    sbin.install 'etc/sfdconf'
-    bin.install 'src/fetchfile', 'src/receive', 'src/sendfile', 'src/sendmsg'
-    bin.install 'src/utf7encode', 'src/wlock'
-    bin.install 'etc/check_sendfile', 'etc/sfconf'
-    etc.install 'etc/sendfile.cf', 'etc/sendfile.deny'
-    man1.install 'doc/fetchfile.1', 'doc/receive.1', 'doc/sendfile.1', 'doc/sendmsg.1'
-    man1.install 'doc/utf7encode.1', 'doc/wlock.1'
-    man8.install 'doc/sendfiled.8'
+    sbin.install "src/sendfiled"
+    sbin.install "etc/sfdconf"
+    bin.install "src/fetchfile", "src/receive", "src/sendfile", "src/sendmsg"
+    bin.install "src/utf7encode", "src/wlock"
+    bin.install "etc/check_sendfile", "etc/sfconf"
+    etc.install "etc/sendfile.cf", "etc/sendfile.deny"
+    man1.install "doc/fetchfile.1", "doc/receive.1", "doc/sendfile.1", "doc/sendmsg.1"
+    man1.install "doc/utf7encode.1", "doc/wlock.1"
+    man8.install "doc/sendfiled.8"
 
-    (var + 'spool/sendfile/LOG').mkpath
-    (var + 'spool/sendfile/OUTGOING').mkpath
-    (var + 'spool/sendfile/LOG').chmod 00700
-    (var + 'spool/sendfile/OUTGOING').chmod 01777
+    (var/"spool/sendfile/LOG").mkpath
+    (var/"spool/sendfile/OUTGOING").mkpath
+    (var/"spool/sendfile/LOG").chmod 00700
+    (var/"spool/sendfile/OUTGOING").chmod 01777
   end
 
   def caveats
-    <<-EOCAVEATS
-The sendfiled(8) daemon is installed but not started by this Homebrew formula.
-If you want to run the daemon, you have to take care of it yourself!
-    EOCAVEATS
+    <<~EOS
+      The sendfiled(8) daemon is installed but not started by this Homebrew formula.
+      If you want to run the daemon, you have to take care of it yourself!
+    EOS
   end
 
+  test do
+    assert_match version.to_s, shell_output("#{bin}/sendmsg -V 2>&1")
+  end
 end
 
 __END__
