@@ -19,8 +19,8 @@ documentation for details.
 Commands
 --------
 
-- `brew show-updates`: Show which formulae were added, removed or changed
-  since the last run, with their descriptions and homepages. See
+- `brew show-updates`: Show which formulae and casks were added, removed or
+  changed since the last run, with their descriptions and homepages. See
   `brew help show-updates` for details.
 
 [Homebrew]:https://brew.sh
