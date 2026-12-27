@@ -32,11 +32,13 @@ class Sendfile < Formula
     man1.install "doc/fetchfile.1", "doc/receive.1", "doc/sendfile.1", "doc/sendmsg.1"
     man1.install "doc/utf7encode.1", "doc/wlock.1"
     man8.install "doc/sendfiled.8"
+  end
 
-    (var/"spool/sendfile/LOG").mkpath
-    (var/"spool/sendfile/OUTGOING").mkpath
-    (var/"spool/sendfile/LOG").chmod 00700
-    (var/"spool/sendfile/OUTGOING").chmod 01777
+  post_install_steps do
+    mkdir_p "spool/sendfile/LOG", base: :var
+    mkdir_p "spool/sendfile/OUTGOING", base: :var
+    set_permissions "spool/sendfile/LOG", "0700", base: :var, recursive: false
+    set_permissions "spool/sendfile/OUTGOING", "1777", base: :var, recursive: false
   end
 
   def caveats
