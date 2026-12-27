@@ -2,7 +2,7 @@ Alex' Library for Homebrew Formulae
 ===================================
 
 This Git repository is a so called "[brew tap]" and contains additional
-formulae for [Homebrew], a package manager for macOS and Linux.
+formulae and commands for [Homebrew], a package manager for macOS and Linux.
 
 Enabling this repository in homebrew
 ------------------------------------
@@ -15,6 +15,13 @@ in your local [Homebrew] installation:
 Now you can use all the regular `brew` subcommands like `search`, `install`,
 `upgrade` etc. to handle the formulae included here. Please see the [brew tap]
 documentation for details.
+
+Commands
+--------
+
+- `brew show-updates`: Show which formulae were added, removed or changed
+  since the last run, with their descriptions and homepages. See
+  `brew help show-updates` for details.
 
 [Homebrew]:https://brew.sh
 [brew tap]:https://docs.brew.sh/Taps
